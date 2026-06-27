@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taxi Booking | Welcome</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous">
+    <style>
+        :root {
+            --taxi-yellow: #ffc107;
+            --taxi-yellow-dark: #d39b00;
+            --taxi-charcoal: #101820;
+            --taxi-slate: #27313f;
+            --taxi-cream: #fff8e7;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(255, 193, 7, 0.28), transparent 28%),
+                linear-gradient(135deg, #fffdf5 0%, #fff7d6 45%, #f6f8fb 100%);
+            color: var(--taxi-charcoal);
+        }
+
+        .navbar {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 255, 255, 0.88);
+        }
+
+        .brand-badge {
+            width: 2.5rem;
+            height: 2.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.85rem;
+            background: linear-gradient(135deg, var(--taxi-yellow), #ffda6a);
+            color: var(--taxi-charcoal);
+            font-weight: 800;
+        }
+
+        .hero-card,
+        .info-card,
+        .feature-card {
+            border: 0;
+            border-radius: 1.5rem;
+            box-shadow: 0 1rem 2.5rem rgba(16, 24, 32, 0.08);
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, rgba(16, 24, 32, 0.97), rgba(39, 49, 63, 0.92));
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-card::after {
+            content: "";
+            position: absolute;
+            inset: auto -4rem -4rem auto;
+            width: 16rem;
+            height: 16rem;
+            border-radius: 50%;
+            background: rgba(255, 193, 7, 0.18);
+        }
+
+        .hero-chip,
+        .stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            border-radius: 999px;
+            padding: 0.55rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .hero-chip {
+            background-color: rgba(255, 193, 7, 0.16);
+            color: #ffe186;
+        }
+
+        .stat-pill {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #f8f9fa;
+        }
+
+        .booking-panel {
+            background: var(--taxi-cream);
+            color: var(--taxi-charcoal);
+            border-radius: 1.25rem;
+        }
+
+        .section-title {
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .feature-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 193, 7, 0.18);
+            color: var(--taxi-yellow-dark);
+            font-size: 1.35rem;
+        }
+
+        .feature-card {
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .info-card {
+            background: linear-gradient(180deg, #ffffff, #fff9e8);
+        }
+
+        .cta-strip {
+            background: linear-gradient(135deg, #ffca2c, #ffde7a);
+            border-radius: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top border-bottom border-warning-subtle">
+    <div class="container py-2">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+            <span class="brand-badge">T</span>
+            TaxiBooking
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="#benefits">Why Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Support</a></li>
+                <li class="nav-item">
+                    <a class="btn btn-dark rounded-pill px-4" href="#book-now">Book a Ride</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <section class="container py-5 py-lg-6">
+        <div class="hero-card p-4 p-md-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="hero-chip mb-3">24/7 taxi booking across your city</span>
+                    <h1 class="display-4 fw-bold lh-sm mb-3">Fast, safe rides whenever you need to move.</h1>
+                    <p class="fs-5 text-light-emphasis mb-4">
+                        Welcome to TaxiBooking, your trusted platform for quick pickups, professional drivers,
+                        and comfortable city travel at transparent prices.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <a href="#book-now" class="btn btn-warning btn-lg rounded-pill px-4 fw-semibold">Book Now</a>
+                        <a href="#services" class="btn btn-outline-light btn-lg rounded-pill px-4">Explore Services</a>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="stat-pill">Easy booking</span>
+                        <span class="stat-pill">Verified drivers</span>
+                        <span class="stat-pill">Live support</span>
+                    </div>
+                </div>
+                <div class="col-lg-5" id="book-now">
+                    <div class="booking-panel p-4">
+                        <h2 class="h4 fw-bold mb-3">Quick ride request</h2>
+                        <form>
+                            <div class="mb-3">
+                                <label for="pickup" class="form-label fw-medium">Pickup location</label>
+                                <input type="text" class="form-control form-control-lg" id="pickup"
+                                       placeholder="Enter pickup point">
+                            </div>
+                            <div class="mb-3">
+                                <label for="drop" class="form-label fw-medium">Drop location</label>
+                                <input type="text" class="form-control form-control-lg" id="drop"
+                                       placeholder="Enter destination">
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-sm-6">
+                                    <label for="rideType" class="form-label fw-medium">Ride type</label>
+                                    <select id="rideType" class="form-select form-select-lg">
+                                        <option selected>Economy</option>
+                                        <option>Premium</option>
+                                        <option>Outstation</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label for="pickupTime" class="form-label fw-medium">Pickup time</label>
+                                    <input type="time" class="form-control form-control-lg" id="pickupTime">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-dark btn-lg w-100 rounded-pill">
+                                Check Availability
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-4" id="services">
+        <div class="text-center mb-5">
+            <p class="text-uppercase text-warning fw-semibold mb-2">Our Services</p>
+            <h2 class="section-title display-6">Travel options for every kind of trip</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card h-100 p-4">
+                    <div class="feature-icon mb-3">1</div>
+                    <h3 class="h5 fw-bold">Daily City Rides</h3>
+                    <p class="mb-0 text-secondary">
+                        Convenient cab service for office commutes, shopping runs, and quick local trips.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card h-100 p-4">
+                    <div class="feature-icon mb-3">2</div>
+                    <h3 class="h5 fw-bold">Airport Transfers</h3>
+                    <p class="mb-0 text-secondary">
+                        Timely pickups and drop-offs with reliable drivers who understand tight schedules.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card h-100 p-4">
+                    <div class="feature-icon mb-3">3</div>
+                    <h3 class="h5 fw-bold">Outstation Trips</h3>
+                    <p class="mb-0 text-secondary">
+                        Comfortable long-distance rides for family visits, weekend plans, and business travel.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5" id="benefits">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-5">
+                <div class="info-card h-100 p-4 p-lg-5">
+                    <p class="text-uppercase text-warning fw-semibold mb-2">Why Choose Us</p>
+                    <h2 class="section-title h1 mb-3">A smoother ride from booking to drop-off</h2>
+                    <p class="text-secondary mb-4">
+                        TaxiBooking helps passengers travel with confidence through simple reservations,
+                        trained drivers, and dependable service.
+                    </p>
+                    <div class="d-grid gap-3">
+                        <div class="bg-white rounded-4 p-3 shadow-sm">
+                            <h3 class="h6 fw-bold mb-1">Transparent pricing</h3>
+                            <p class="mb-0 text-secondary">Know your fare estimate before confirming your ride.</p>
+                        </div>
+                        <div class="bg-white rounded-4 p-3 shadow-sm">
+                            <h3 class="h6 fw-bold mb-1">Professional drivers</h3>
+                            <p class="mb-0 text-secondary">Verified and courteous drivers focused on safe travel.</p>
+                        </div>
+                        <div class="bg-white rounded-4 p-3 shadow-sm">
+                            <h3 class="h6 fw-bold mb-1">Quick support</h3>
+                            <p class="mb-0 text-secondary">Get help with bookings, schedule changes, or ride issues.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-4">
+                    <div class="col-sm-6">
+                        <div class="feature-card h-100 p-4">
+                            <h3 class="h2 fw-bold text-warning mb-2">500+</h3>
+                            <p class="fw-semibold mb-1">Rides completed weekly</p>
+                            <p class="text-secondary mb-0">Serving busy commuters and family travelers every day.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="feature-card h-100 p-4">
+                            <h3 class="h2 fw-bold text-warning mb-2">24/7</h3>
+                            <p class="fw-semibold mb-1">Availability</p>
+                            <p class="text-secondary mb-0">Book early morning, late night, or anytime in between.</p>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="feature-card h-100 p-4 p-lg-5">
+                            <h3 class="h4 fw-bold mb-3">Built for dependable city travel</h3>
+                            <p class="text-secondary mb-4">
+                                Whether you are heading to the office, catching a flight, or planning an outstation trip,
+                                this welcome page gives your TaxiBooking application a polished front door with a clean,
+                                mobile-friendly Bootstrap layout.
+                            </p>
+                            <a href="#contact" class="btn btn-outline-dark rounded-pill px-4">Contact Support</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container pb-5" id="contact">
+        <div class="cta-strip p-4 p-lg-5">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-8">
+                    <h2 class="h2 fw-bold mb-2">Ready to launch your next ride?</h2>
+                    <p class="mb-0 text-dark">
+                        Start with a booking, manage passenger requests, and give users a smooth first impression.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="#book-now" class="btn btn-dark btn-lg rounded-pill px-4">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+</html>
